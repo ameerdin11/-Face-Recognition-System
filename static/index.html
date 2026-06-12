@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition System</title>
+    <meta name="description" content="A premium web interface for the advanced face recognition system using dlib and OpenCV.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i data-lucide="scan-face" class="logo-icon"></i>
+                <div>
+                    <h1>Face Recognition System</h1>
+                    <p class="subtitle">Identify known people and register new profiles in real-time</p>
+                </div>
+            </div>
+            <div class="db-status" id="dbStatus">
+                <span class="status-indicator animate-pulse"></span>
+                <span id="dbStatusText">Loading Database...</span>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace-grid">
+            <!-- Sidebar Panel: Registry -->
+            <section class="panel panel-registry">
+                <h2><i data-lucide="folder-key"></i> Registered Profiles</h2>
+                <div class="database-wrapper">
+                    <div class="known-faces-grid" id="knownFacesGrid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <div class="register-form-card">
+                    <h3><i data-lucide="user-plus"></i> Register New Profile</h3>
+                    <form id="registerForm">
+                        <div class="input-group">
+                            <label for="profileName">Full Name</label>
+                            <input type="text" id="profileName" placeholder="e.g. Marie Curie" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Profile Image</label>
+                            <div class="dropzone" id="registerDropzone">
+                                <div class="register-prompt" id="registerPrompt">
+                                    <i data-lucide="image-plus"></i>
+                                    <p>Drag & drop or <span>browse</span></p>
+                                </div>
+                                <img id="registerPreview" class="profile-preview" alt="Profile Preview" style="display: none; width: 50px; height: 50px; object-fit: cover; border-radius: 50%; border: 2px solid var(--panel-border); margin-bottom: 0.25rem;">
+                                <span class="filename-preview" id="registerFilename"></span>
+                            </div>
+                            <input type="file" id="registerFileInput" accept="image/*">
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="btnRegister">
+                            <i data-lucide="save"></i> Register Profile
+                        </button>
+                    </form>
+                    <div class="alert" id="registerAlert"></div>
+                </div>
+            </section>
+
+            <!-- Main Scanner Panel -->
+            <section class="panel panel-scanner">
+                <h2><i data-lucide="scan"></i> Recognition Scanner</h2>
+                <div class="scanner-interface">
+                    <div class="scanner-card">
+                        <h3>Input Image</h3>
+                        <div class="dropzone dropzone-large" id="scanDropzone">
+                            <div class="dropzone-prompt">
+                                <i data-lucide="upload-cloud" class="upload-icon"></i>
+                                <p>Drag and drop a test image here</p>
+                                <span>or click to select file</span>
+                            </div>
+                            <img id="scanPreview" class="image-preview" alt="Preview">
+                        </div>
+                        <input type="file" id="scanFileInput" accept="image/*">
+                    </div>
+
+                    <div class="scanner-card">
+                        <h3>Detection Result</h3>
+                        <div class="result-placeholder" id="resultPlaceholder">
+                            <i data-lucide="binary" class="placeholder-icon"></i>
+                            <p>Upload a test image to view results</p>
+                        </div>
+                        <div class="result-display" id="resultDisplay" style="display: none;">
+                            <div class="result-image-container">
+                                <img id="resultImage" class="annotated-image" alt="Detection Output">
+                                <div class="scanner-line" id="scannerLine" style="display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recognition Summary -->
+                <div class="summary-card" id="summaryCard" style="display: none;">
+                    <h3><i data-lucide="activity"></i> Match Summary</h3>
+                    <div class="summary-stats">
+                        <div class="stat-box">
+                            <span class="stat-val" id="statDetected">0</span>
+                            <span class="stat-label">Faces Found</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-val text-success" id="statRecognized">0</span>
+                            <span class="stat-label">Recognized</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-val text-error" id="statUnknown">0</span>
+                            <span class="stat-label">Unknown</span>
+                        </div>
+                    </div>
+                    <div class="detections-list-wrapper">
+                        <h4>Detected Individuals</h4>
+                        <div class="detections-list" id="detectionsList">
+                            <!-- Dynamic -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <!-- Application JS -->
+    <script src="app.js"></script>
+</body>
+</html>
